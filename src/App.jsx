@@ -12,10 +12,6 @@ import Projects from './components/Projects'
 import Skills from './components/Skills'
 import usePageMotion from './motion/usePageMotion'
 
-// The CV lives at public/Kavinda-Malwewa-CV.pdf. BASE_URL (always trailing-slashed)
-// keeps the link correct if the site is ever deployed under a subpath.
-const CV_HREF = `${import.meta.env.BASE_URL}Kavinda-Malwewa-CV.pdf`
-
 function App() {
   const pageRef = useRef(null)
   usePageMotion(pageRef)
@@ -26,7 +22,7 @@ function App() {
         Skip to content
       </a>
       <Glows />
-      <Navbar cvHref={CV_HREF} />
+      <Navbar />
       <main>
         <Hero />
         <About />

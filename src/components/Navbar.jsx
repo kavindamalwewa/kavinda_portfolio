@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import useTheme from '../hooks/useTheme'
 import { lockScroll, unlockScroll } from '../motion/scroll'
-import { CloseIcon, DownloadIcon, MenuIcon, MoonIcon, SunIcon } from './icons/BrandIcons'
+import { CloseIcon, MailIcon, MenuIcon, MoonIcon, SunIcon } from './icons/BrandIcons'
 import './Navbar.css'
 
 const LINKS = [
@@ -26,7 +26,7 @@ function ThemeToggle() {
   )
 }
 
-export default function Navbar({ cvHref }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
@@ -135,9 +135,9 @@ export default function Navbar({ cvHref }) {
         <div className="nav__actions">
           <ThemeToggle />
           {/* Collapses to a round icon button once the bar floats; the label stays readable to screen readers. */}
-          <a className="btn btn--primary nav__cta" href={cvHref} download="Kavinda-Malwewa-CV.pdf">
-            <span className="nav__ctaText">Download CV</span>
-            <DownloadIcon className="nav__ctaIcon" aria-hidden="true" />
+          <a className="btn btn--primary nav__cta" href="#contact">
+            <span className="nav__ctaText">Contact Me</span>
+            <MailIcon className="nav__ctaIcon" aria-hidden="true" />
           </a>
           <button
             className="nav__iconBtn nav__toggle"
@@ -170,11 +170,11 @@ export default function Navbar({ cvHref }) {
         ))}
         <a
           className="btn btn--primary btn--lg nav__sheetCta"
-          href={cvHref}
-          download="Kavinda-Malwewa-CV.pdf"
+          href="#contact"
           style={{ '--i': LINKS.length }}
+          onClick={closeAndGo}
         >
-          Download CV
+          Contact Me
         </a>
       </div>
     </header>
